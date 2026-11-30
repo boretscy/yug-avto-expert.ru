@@ -10,6 +10,7 @@ $timeout = false;
 $error = false;
 $new_passwd = false;
 $sessError = false;
+$errorMsg = '';
 
 if ( $_SERVER['REQUEST_METHOD'] === 'POST' && (($_POST['FORM'] ?? '') === 'RECOVERY') ) {
 	if ( !check_bitrix_sessid() ) {
@@ -19,7 +20,10 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && (($_POST['FORM'] ?? '') === 'RECOV
 		$code = trim($_POST['CODE'] ?? '');
 		$user = $cab::getCabUserByName($phone);
 
-		if ( !empty($code) ) {
+		if ( empty($user) ) {
+			$status = 'start';
+			$errorMsg = 'Пользователь с таким номером телефона не найден. Пожалуйста, пройдите регистрацию.';
+		} elseif ( !empty($code) ) {
 			$status = 'send';
 			$codeTimeout = (int)($user['PROPERTY_CODE_TIMEOUT_VALUE'] ?? 0);
 			$codeExpected = (int)($user['PROPERTY_CODE_VALUE'] ?? 0);
@@ -45,8 +49,13 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && (($_POST['FORM'] ?? '') === 'RECOV
 				$new_passwd = $cab::passwdRecovery($phone);
 			}
 		} else {
-			$status = 'code';
 			$codeSent = $cab::getSMSCodeByName($phone);
+			if ( !empty($codeSent) ) {
+				$status = 'code';
+			} else {
+				$status = 'start';
+				$errorMsg = 'Не удалось отправить СМС-код. Возможно, действует ограничение 60 секунд между отправками — попробуйте чуть позже.';
+			}
 		}
 	}
 }
@@ -66,6 +75,11 @@ $safePhone = \Bitrix\Main\Text\HtmlFilter::encode($_POST['PHONE'] ?? '');
 					<?php if ( $sessError ) { ?>
 						<div class="alert alert-danger mt-3 b-radius-yaradius-15 text-start" role="alert">
 							Ваша сессия истекла. Пожалуйста, обновите страницу и попробуйте снова.
+						</div>
+					<?php } ?>
+					<?php if ( !empty($errorMsg) ) { ?>
+						<div class="alert alert-danger mt-3 b-radius-yaradius-15 text-start" role="alert">
+							<?= \Bitrix\Main\Text\HtmlFilter::encode($errorMsg) ?>
 						</div>
 					<?php } ?>
 

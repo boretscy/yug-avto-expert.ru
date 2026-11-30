@@ -96,9 +96,10 @@ class OneCClient
 
     private function executeHttp(string $url, string $method, $data)
     {
+        $isMutating = in_array($method, ['POST', 'PATCH', 'PUT', 'DELETE'], true);
         $httpClient = new HttpClient([
-            'socketTimeout' => self::SOCKET_TIMEOUT,
-            'streamTimeout' => self::CONNECT_TIMEOUT,
+            'socketTimeout' => $isMutating ? 10 : self::SOCKET_TIMEOUT,
+            'streamTimeout' => $isMutating ? 10 : self::CONNECT_TIMEOUT,
             'redirect' => true,
             'redirectMax' => 2,
             'waitResponse' => true,
