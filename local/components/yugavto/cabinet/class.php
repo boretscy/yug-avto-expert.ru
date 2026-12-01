@@ -547,7 +547,7 @@ class YugavtoCabinetComponent extends \CBitrixComponent implements Controllerabl
                         if (!empty($newPass) && $newPass === $confirmPass) {
                             if (mb_strlen($newPass) >= 8) {
                                 \Cabinet::setPasswd($this->arResult["USER_PHONE"], $newPass);
-                                LocalRedirect('/cabinet/me/?passwd_changed=1');
+                                LocalRedirect('/cabinet/me/?passwd_changed=1#ok');
                                 return;
                             } else {
                                 $result = [
