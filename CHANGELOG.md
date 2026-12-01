@@ -2,6 +2,7 @@
 
 ## [2026-12-01]
 ### Fixed
+- **Проверка статуса верификации (`class.php`):** добавлен принудительный сброс Soft TTL кэша `OneCClient::clearCache()` перед запросом `getUserByGUID()` при ручной/AJAX проверке статуса и полное обновление `INFO` в сессии.
 - **AJAX-экшены `yugavto:cabinet` (`class.php`):** добавлена инициализация `$GLOBALS['CABINET_USER']` (`ensureCabinetUserLoaded()`) в `checkVerificationStatusAction()`, `sendOfferSmsAction()` и `confirmOfferAction()`, устраняющая ошибку `Не найден идентификатор GUID пользователя` при AJAX-проверке верификации.
 - **Модальное окно смены пароля (`modals.php`):** добавлено автоматическое закрытие `#cabinet-me-passwd` и очистка хэша URL после успешной смены пароля.
 - **Авторизация 1С (`OneCClient::executeHttp()`):** добавлена передача Basic-авторизации (`$httpClient->setAuthorization()`) из `$this->config['api']`, устраняющая ошибку `401 Unauthorized` при всех запросах к 1С.

@@ -86,11 +86,12 @@ class YugavtoCabinetComponent extends \CBitrixComponent implements Controllerabl
             return ['success' => false, 'error' => 'no_guid', 'message' => 'Не найден идентификатор GUID пользователя.'];
         }
 
+        (new \Cabinet\Client\OneCClient())->clearCache();
         $info1C = \Cabinet::getUserByGUID($userGuid);
         if (!empty($info1C['Status'])) {
-            $GLOBALS['CABINET_USER']['INFO']['Status'] = true;
+            $GLOBALS['CABINET_USER']['INFO'] = $info1C;
             if (!empty($_SESSION['CABINET_USER'])) {
-                $_SESSION['CABINET_USER']['INFO']['Status'] = true;
+                $_SESSION['CABINET_USER']['INFO'] = $info1C;
             }
             return [
                 'success' => true,
@@ -594,11 +595,12 @@ class YugavtoCabinetComponent extends \CBitrixComponent implements Controllerabl
             if (!check_bitrix_sessid()) {
                 $notice = 'Срок сессии истек. Пожалуйста, обновите страницу.';
             } else {
+                (new \Cabinet\Client\OneCClient())->clearCache();
                 $info1C = \Cabinet::getUserByGUID($this->arResult["USER_GUID"]);
                 if (!empty($info1C['Status'])) {
-                    $GLOBALS['CABINET_USER']['INFO']['Status'] = true;
+                    $GLOBALS['CABINET_USER']['INFO'] = $info1C;
                     if (!empty($_SESSION['CABINET_USER'])) {
-                        $_SESSION['CABINET_USER']['INFO']['Status'] = true;
+                        $_SESSION['CABINET_USER']['INFO'] = $info1C;
                     }
                     $this->arResult["IS_VERIFIED"] = true;
                 } else {
