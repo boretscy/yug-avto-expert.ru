@@ -2,6 +2,7 @@
 
 ## [2026-12-01]
 ### Fixed
+- **Авторизация 1С (`OneCClient::executeHttp()`):** добавлена передача Basic-авторизации (`$httpClient->setAuthorization()`) из `$this->config['api']`, устраняющая ошибку `401 Unauthorized` при всех запросах к 1С.
 - **Ошибка регистрации (`Cabinet::regsterUser()`):** исправлено извлечение строкового `GUID` из ответа 1С (`['GUID' => '...']`), устраняющее `TypeError` при передаче массива в `AuthService::register(array $post, string $guid)`.
 
 ## [2026-11-30]

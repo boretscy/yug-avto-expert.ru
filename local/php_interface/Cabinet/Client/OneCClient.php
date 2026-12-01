@@ -109,6 +109,12 @@ class OneCClient
         $httpClient->setHeader('Content-Type', 'application/json; charset=utf-8');
         $httpClient->setHeader('Accept', 'application/json');
 
+        $apiUser = $this->config['api']['user'] ?? '';
+        $apiPass = $this->config['api']['pass'] ?? '';
+        if ($apiUser !== '' || $apiPass !== '') {
+            $httpClient->setAuthorization($apiUser, $apiPass);
+        }
+
         $body = null;
         if (!empty($data)) {
             $body = is_array($data) ? json_encode($data, JSON_UNESCAPED_UNICODE) : (string)$data;
