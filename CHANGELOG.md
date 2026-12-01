@@ -2,6 +2,8 @@
 
 ## [2026-12-01]
 ### Fixed
+- **AJAX-экшены `yugavto:cabinet` (`class.php`):** добавлена инициализация `$GLOBALS['CABINET_USER']` (`ensureCabinetUserLoaded()`) в `checkVerificationStatusAction()`, `sendOfferSmsAction()` и `confirmOfferAction()`, устраняющая ошибку `Не найден идентификатор GUID пользователя` при AJAX-проверке верификации.
+- **Модальное окно смены пароля (`modals.php`):** добавлено автоматическое закрытие `#cabinet-me-passwd` и очистка хэша URL после успешной смены пароля.
 - **Авторизация 1С (`OneCClient::executeHttp()`):** добавлена передача Basic-авторизации (`$httpClient->setAuthorization()`) из `$this->config['api']`, устраняющая ошибку `401 Unauthorized` при всех запросах к 1С.
 - **Ошибка регистрации (`Cabinet::regsterUser()`):** исправлено извлечение строкового `GUID` из ответа 1С (`['GUID' => '...']`), устраняющее `TypeError` при передаче массива в `AuthService::register(array $post, string $guid)`.
 

@@ -388,6 +388,19 @@ use Bitrix\Main\Text\HtmlFilter;
             </form>
 			<?php } else { ?>
 			<div class="col-12 mb-3 text-center"><?= HtmlFilter::encode($result['description'] ?? '');?></div>
+			<?php if (($_POST['FORM'] ?? '') === 'CHANGE_PASSWD') { ?>
+			<script>
+				document.addEventListener('DOMContentLoaded', function() {
+					if (window.location.hash === '#cabinet-me-passwd' && history.replaceState) {
+						history.replaceState(null, '', window.location.pathname + window.location.search);
+					}
+					if (typeof $ !== 'undefined' && $.fn.remodal) {
+						var inst = $('[data-remodal-id="cabinet-me-passwd"]').remodal();
+						if (inst) { inst.close(); }
+					}
+				});
+			</script>
+			<?php } ?>
 			<?php } ?>
 		</div>
 	</div>

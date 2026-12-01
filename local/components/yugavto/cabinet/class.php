@@ -62,6 +62,15 @@ class YugavtoCabinetComponent extends \CBitrixComponent implements Controllerabl
         return $this->smsService;
     }
 
+    private function ensureCabinetUserLoaded(): void
+    {
+        global $USER;
+        if (empty($GLOBALS['CABINET_USER']) && is_object($USER) && $USER->IsAuthorized()) {
+            $phone = $USER->GetLogin();
+            $GLOBALS['CABINET_USER'] = \Cabinet::getCabUserByName($phone);
+        }
+    }
+
     /**
      * AJAX Action: Проверка статуса верификации пользователя в 1С
      */
@@ -71,6 +80,7 @@ class YugavtoCabinetComponent extends \CBitrixComponent implements Controllerabl
             return ['success' => false, 'error' => 'not_authorized', 'message' => 'Требуется авторизация.'];
         }
 
+        $this->ensureCabinetUserLoaded();
         $userGuid = $GLOBALS['CABINET_USER']['PROPERTY_GUID_VALUE'] ?? '';
         if (empty($userGuid)) {
             return ['success' => false, 'error' => 'no_guid', 'message' => 'Не найден идентификатор GUID пользователя.'];
@@ -105,6 +115,7 @@ class YugavtoCabinetComponent extends \CBitrixComponent implements Controllerabl
             return ['success' => false, 'error' => 'not_authorized', 'message' => 'Требуется авторизация.'];
         }
 
+        $this->ensureCabinetUserLoaded();
         $userGuid = $GLOBALS['CABINET_USER']['PROPERTY_GUID_VALUE'] ?? '';
         $userPhone = $GLOBALS['CABINET_USER']['NAME'] ?? '';
         $userId = (int)($GLOBALS['USER']->GetID());
@@ -139,6 +150,7 @@ class YugavtoCabinetComponent extends \CBitrixComponent implements Controllerabl
             return ['success' => false, 'error' => 'not_authorized', 'message' => 'Требуется авторизация.'];
         }
 
+        $this->ensureCabinetUserLoaded();
         $userGuid = $GLOBALS['CABINET_USER']['PROPERTY_GUID_VALUE'] ?? '';
         $userId = (int)($GLOBALS['USER']->GetID());
 
