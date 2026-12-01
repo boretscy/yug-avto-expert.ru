@@ -545,14 +545,14 @@ class YugavtoCabinetComponent extends \CBitrixComponent implements Controllerabl
 
                     if (\Cabinet::passwdVerify($oldPass, $this->arResult["USER_GUID"])) {
                         if (!empty($newPass) && $newPass === $confirmPass) {
-                            if (mb_strlen($newPass) >= 8) {
+                            if (mb_strlen($newPass) >= 8 && preg_match('/(?=.*[0-9])(?=.*[!@#$%^&*])(?=.*[a-z])(?=.*[A-Z])/', $newPass)) {
                                 \Cabinet::setPasswd($this->arResult["USER_PHONE"], $newPass);
                                 LocalRedirect('/cabinet/me/?passwd_changed=1#ok');
                                 return;
                             } else {
                                 $result = [
                                     'error' => true,
-                                    'description' => 'Пароль должен содержать минимум 8 символов.'
+                                    'description' => 'Пароль должен содержать минимум 8 символов, строчные и заглавные латинские буквы, цифры и спецсимволы (!@#$%^&*).'
                                 ];
                             }
                         } else {
