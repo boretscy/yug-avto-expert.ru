@@ -130,7 +130,11 @@ class Cabinet
 
     public static function regsterUser($user = [])
     {
-        return static::getOneCClient()->request('User', 'POST', static::makeUserData($user));
+        $res = static::getOneCClient()->request('User', 'POST', static::makeUserData($user));
+        if (is_array($res)) {
+            return !empty($res['GUID']) ? (string)$res['GUID'] : false;
+        }
+        return !empty($res) ? (string)$res : false;
     }
 
     public static function patchUser($user = [])
