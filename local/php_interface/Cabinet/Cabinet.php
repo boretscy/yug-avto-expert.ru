@@ -226,11 +226,6 @@ class Cabinet
         $user = static::getCabUserByName($name);
         if (!$user) return false;
 
-        $lastSms = (int)($user['PROPERTY_LAST_SMS'] ?? 0);
-        if ($lastSms > 0 && (time() - $lastSms < 60)) {
-            return false;
-        }
-
         $chars = 'qazxswedcvfrtgbnhyujmkiolp1234567890QAZXSWEDCVFRTGBNHYUJMKIOLP!@#$%^&*';
         $size = strlen($chars) - 1;
         do {

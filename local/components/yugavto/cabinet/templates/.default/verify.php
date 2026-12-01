@@ -113,7 +113,13 @@ document.addEventListener('DOMContentLoaded', function() {
                     mode: 'class'
                 }).then(function(response) {
                     if (response.data && response.data.verified) {
-                        window.location.reload();
+                        var noticeArea = document.getElementById('verification-notice-area');
+                        if (noticeArea) {
+                            noticeArea.innerHTML = '<div class="alert alert-success py-2 px-3 text-minus b-radius-yaradius-15 mb-3 text-start" role="alert">Учетная запись верифицирована! Переходим в кабинет...</div>';
+                        }
+                        setTimeout(function() {
+                            window.location.href = '/cabinet/';
+                        }, 1200);
                     } else {
                         var noticeArea = document.getElementById('verification-notice-area');
                         if (noticeArea) {

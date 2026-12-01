@@ -524,6 +524,12 @@ class YugavtoCabinetComponent extends \CBitrixComponent implements Controllerabl
         $APPLICATION->SetTitle("Личный кабинет - Мои данные");
 
         $result = [];
+        if (($_GET['passwd_changed'] ?? '') === '1') {
+            $result = [
+                'success' => true,
+                'description' => 'Вы успешно изменили пароль.'
+            ];
+        }
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!check_bitrix_sessid()) {
                 $result = [
@@ -541,10 +547,8 @@ class YugavtoCabinetComponent extends \CBitrixComponent implements Controllerabl
                         if (!empty($newPass) && $newPass === $confirmPass) {
                             if (mb_strlen($newPass) >= 8) {
                                 \Cabinet::setPasswd($this->arResult["USER_PHONE"], $newPass);
-                                $result = [
-                                    'success' => true,
-                                    'description' => 'Вы успешно изменили пароль.'
-                                ];
+                                LocalRedirect('/cabinet/me/?passwd_changed=1');
+                                return;
                             } else {
                                 $result = [
                                     'error' => true,
