@@ -25,7 +25,7 @@
         foreach ($items as &$v) {
             if (!is_array($v)) continue;
             $v['equipment'] = $v['equipment'] ?? '';
-            $v['_general'] = $v['_general'] ?? $v['general'] ?? '';
+            $v['_general'] = $v['_general'] ?? $v['general'] ?? [];
             $v['_tags'] = $v['_tags'] ?? $v['tags'] ?? [];
         }
         unset($v);
@@ -947,12 +947,15 @@
                                     */ ?>
                                 </div>
 								<div class="vehicle-card-specification my-3 c-yadarkgray">
-									<?php foreach (array_chunk($item['_general'], 3) as $s_row) { ?>
-									<div>
-										<?php foreach ( $s_row as $i ) { ?>
-											<?php if ( $i ) { ?><span class="vehicle-card-specification-item pe-2 me-2"><?= $i;?></span><?php } ?>
+									<?php if (!empty($item['_general']) && is_array($item['_general'])) { ?>
+										<?php foreach (array_chunk($item['_general'], 3) as $s_row) { ?>
+										<div>
+											<?php foreach ($s_row as $i) { ?>
+												<?php $val = is_array($i) ? ($i['value'] ?? '') : (string)$i; ?>
+												<?php if ($val !== '') { ?><span class="vehicle-card-specification-item pe-2 me-2"><?= htmlspecialchars($val); ?></span><?php } ?>
+											<?php } ?>
+										</div>
 										<?php } ?>
-									</div>
 									<?php } ?>
 								</div>
 								<div class="vehicle-card-status text-uppercase my-3 fw-bold <?= (($item['status']['id']==1)?'c-yablue':'c-yayellow');?>"><?= $item['status']['name'];?></div>
