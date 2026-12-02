@@ -58,7 +58,7 @@ class VehicleService
             return [];
         }
 
-        $res = $this->client->request('MyCars', 'POST', [], [], ['GUID' => $userGuid]);
+        $res = $this->client->request('User', 'GET', [], [], ['GUID' => $userGuid]);
         return is_array($res) ? $res : [];
     }
 

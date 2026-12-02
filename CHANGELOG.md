@@ -10,6 +10,7 @@
 
 ## [2026-12-02]
 ### Changed & Fixed
+- **Проверка владения авто (`VehicleService::getMyCars()`):** заменён несуществующий эндпоинт `POST /MyCars` (`HTTP 404`) на `GET /User?GUID=...`, устраняя ложную ошибку 403 при переходе на детальную страницу автомобиля.
 - **Перевод CIS-запросов на Go API (`class.php`, `cars.php`):**
   - В `prepareCars()` и `loadVehicleCisData()` запросы переведены с устаревшего PHP-эндпоинта на Go API (`/api/v1/cis/vehicles?type=used` и `/api/v1/cis/vehicle/{id}?type=used`).
   - Добавлена строгая сверка `vin` при разборе ответа Go API, исключающая подстановку чужого автомобиля при отсутствии VIN в каталоге витрины.
