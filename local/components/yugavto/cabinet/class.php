@@ -90,9 +90,8 @@ class YugavtoCabinetComponent extends \CBitrixComponent implements Controllerabl
         $info1C = \Cabinet::getUserByGUID($userGuid);
         if (!empty($info1C['Status'])) {
             $GLOBALS['CABINET_USER']['INFO'] = $info1C;
-            if (!empty($_SESSION['CABINET_USER'])) {
-                $_SESSION['CABINET_USER']['INFO'] = $info1C;
-            }
+            $_SESSION['CABINET_USER_INFO'] = $info1C;
+            $_SESSION['CABINET_USER_INFO_TIME'] = time();
             return [
                 'success' => true,
                 'verified' => true,
@@ -603,9 +602,8 @@ class YugavtoCabinetComponent extends \CBitrixComponent implements Controllerabl
                 $info1C = \Cabinet::getUserByGUID($this->arResult["USER_GUID"]);
                 if (!empty($info1C['Status'])) {
                     $GLOBALS['CABINET_USER']['INFO'] = $info1C;
-                    if (!empty($_SESSION['CABINET_USER'])) {
-                        $_SESSION['CABINET_USER']['INFO'] = $info1C;
-                    }
+                    $_SESSION['CABINET_USER_INFO'] = $info1C;
+                    $_SESSION['CABINET_USER_INFO_TIME'] = time();
                     $this->arResult["IS_VERIFIED"] = true;
                 } else {
                     $notice = 'Статус пока не подтвержден в системе 1С. Пожалуйста, обратитесь к сотруднику дилерского центра.';
