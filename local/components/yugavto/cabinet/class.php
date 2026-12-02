@@ -319,9 +319,18 @@ class YugavtoCabinetComponent extends \CBitrixComponent implements Controllerabl
             foreach ($massAvto as $k => $item) {
                 $vin = $item['Avto'] ?? ($item['VIN'] ?? '');
                 if (!empty($vin)) {
-                    $rawCis = \YApp::httpGet('https://apps.yug-avto.ru/API/get/cis/vehicles/used/?token=34b5ac8b71018c0bc7e5c050ed90b243&vin=' . urlencode($vin));
+                    $rawCis = \YApp::httpGet('https://apps.yug-avto.ru/api/v1/cis/vehicles?type=used&token=ef6541490c8bb9d481d37020b6a1953e&vin=' . urlencode($vin));
                     $decodedCis = !empty($rawCis) ? json_decode($rawCis, true) : null;
-                    $massAvto[$k]['CIS'] = $decodedCis['items'][0] ?? null;
+                    $matchedCis = null;
+                    if (!empty($decodedCis['items']) && is_array($decodedCis['items'])) {
+                        foreach ($decodedCis['items'] as $cisItem) {
+                            if (!empty($cisItem['vin']) && strtoupper(trim($cisItem['vin'])) === strtoupper(trim($vin))) {
+                                $matchedCis = $cisItem;
+                                break;
+                            }
+                        }
+                    }
+                    $massAvto[$k]['CIS'] = $matchedCis;
 
                     try {
                         $massAvto[$k]['CarInfo'] = $this->getVehicleService()->getCarInfo($this->arResult["USER_GUID"], $vin);
@@ -337,7 +346,7 @@ class YugavtoCabinetComponent extends \CBitrixComponent implements Controllerabl
     private function loadVehicleCisData(string $vehicleId): ?array
     {
         if (empty($vehicleId)) return null;
-        $raw = \YApp::httpGet('https://apps.yug-avto.ru/API/get/cis/vehicle/used/' . urlencode($vehicleId) . '/?token=ef6541490c8bb9d481d37020b6a1953e&site=yug-avto-expert.ru');
+        $raw = \YApp::httpGet('https://apps.yug-avto.ru/api/v1/cis/vehicle/' . urlencode($vehicleId) . '?type=used&token=ef6541490c8bb9d481d37020b6a1953e&site=yug-avto-expert.ru');
         return !empty($raw) ? json_decode($raw, true) : null;
     }
 

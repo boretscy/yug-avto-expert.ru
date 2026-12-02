@@ -24,8 +24,9 @@ $vehicles = $arResult["VEHICLES"] ?? [];
 				</div>
 			<?php } else { ?>
 				<?php foreach ($vehicles as $item) { ?>
-					<?php if (!empty($item['CIS'])) { 
-						$vinClean = $item['CIS']['vin'] ?? '';
+					<?php
+						$hasCis = !empty($item['CIS']);
+						$vinClean = $hasCis ? ($item['CIS']['vin'] ?? '') : ($item['Avto'] ?? ($item['VIN'] ?? ''));
 						$chartDomId = 'chart-' . md5($vinClean ?: uniqid('', true));
 						$chartVarId = 'chart_' . md5($vinClean ?: uniqid('', true));
 						$commStart = !empty($item['CarInfo']['CommissionServicesStart']) ? date('d.m.Y', strtotime($item['CarInfo']['CommissionServicesStart'])) : '—';
@@ -33,31 +34,46 @@ $vehicles = $arResult["VEHICLES"] ?? [];
 					<div class="p-3 b-yalightgray b-radius-yaradius-25 mb-4">
 						<div class="row">
 							<div class="col-6 col-lg-3">
+								<?php if ($hasCis) { ?>
 								<a href="/cabinet/vehicle/<?= $item['CIS']['id'];?>/" class="text-decoration-none">
 									<img src="<?= $item['CIS']['image'];?>" class="w-100 b-radius-yaradius-25" alt="Автомобиль" />
 								</a>
+								<?php } else { ?>
+								<div class="w-100 h-100 b-radius-yaradius-25 bg-yalightgray d-flex align-items-center justify-content-center p-4 text-center c-yamiddlegray" style="min-height: 160px;">
+									Карточка автомобиля на витрине формируется
+								</div>
+								<?php } ?>
 							</div>
 							<div class="col-6 col-lg-2">
 								<div class="h5 mb-3">
+									<?php if ($hasCis) { ?>
 									<a href="/cabinet/vehicle/<?= $item['CIS']['id'];?>/" class="text-decoration-none c-yablack c-h-yablack">
 										<?= HtmlFilter::encode(($item['CIS']['brand']['name'] ?? '') . ' ' . ($item['CIS']['model']['name'] ?? ''));?>
 									</a>
+									<?php } else { ?>
+									<span class="c-yablack">Автомобиль на комиссии</span>
+									<?php } ?>
 								</div>
+								<?php if ($hasCis) { ?>
 								<div class="d-inline-block mb-3">
 									<a href="/cabinet/vehicle/<?= $item['CIS']['id'];?>/history/" class="c-yadarkgray b-yagray b-radius-yaradius-7 text-decoration-none px-2 py-1 d-flex justify-content-between align-items-center">
 										<img src="/cabinet/images/icon-clock.svg" class="me-1" alt="" />
 										<span>История</span>
 									</a>
 								</div>
+								<?php } ?>
 								<ul class="list-unstyled text-minus-minus">
+									<?php if ($hasCis) { ?>
 									<li class="d-flex justify-content-start align-items-center mb-1">
 										<img src="/cabinet/images/icon-list-bullet.svg" class="me-1" alt="" />
 										<span class="c-yamiddlegray"><?= HtmlFilter::encode($item['CIS']['_general'][0] ?? '');?></span>
 									</li>
+									<?php } ?>
 									<li class="d-flex justify-content-start align-items-center mb-1">
 										<img src="/cabinet/images/icon-list-bullet.svg" class="me-1" alt="" />
 										<span class="c-yamiddlegray">VIN: <?= !empty($vinClean) ? HtmlFilter::encode($vinClean) : 'Не указан';?></span>
 									</li>
+									<?php if ($hasCis) { ?>
 									<li class="d-flex justify-content-start align-items-center mb-1">
 										<img src="/cabinet/images/icon-list-bullet.svg" class="me-1" alt="" />
 										<span class="c-yamiddlegray"><?= HtmlFilter::encode($item['CIS']['_general'][2] ?? '');?></span>
@@ -66,6 +82,7 @@ $vehicles = $arResult["VEHICLES"] ?? [];
 										<img src="/cabinet/images/icon-list-bullet.svg" class="me-1" alt="" />
 										<span class="c-yamiddlegray">Пробег: <?= HtmlFilter::encode($item['CIS']['_general'][1] ?? '');?></span>
 									</li>
+									<?php } ?>
 								</ul>
 								<div class="text-minus-minus">
 									Начало комиссионных услуг: <?= HtmlFilter::encode($commStart);?>
@@ -86,7 +103,7 @@ $vehicles = $arResult["VEHICLES"] ?? [];
 								<div class="p-3 bg-yalightgray b-radius-yaradius-15 h-100 d-flex flex-column justify-content-between align-items-start">
 									<div>
 										<div class="h6 mb-3">Комиссионная продажа</div>
-										<?php if (!empty($item['Request'])) { ?>
+										<?php if ($hasCis && !empty($item['Request'])) { ?>
 										<a href="/cabinet/vehicle/<?= $item['CIS']['id'];?>/offers/" class="c-yadarkgray b-yagray bg-yawhite b-radius-yaradius-7 text-decoration-none px-2 py-1 d-flex justify-content-between align-items-center">
 											<span>Предложения</span>
 											<span class="cabinet-vehicle-offers-count bg-yadarkgreen c-yawhite b-radius-c-yaradius ms-1 d-flex justify-content-center align-items-center">!</span>
@@ -139,7 +156,6 @@ $vehicles = $arResult["VEHICLES"] ?? [];
 							}
 						})();
 					</script>
-					<?php } // if CIS ?>
 				<?php } ?>
 			<?php } ?>
 		</div>
