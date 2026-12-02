@@ -14,7 +14,7 @@
             s = document.createElement('script');
         s.type = 'text/javascript';
         s.charset = 'utf-8';
-        s.src = 'https://apps.yug-avto.ru/API/get/widgets3-script/'+'?token='+t+'&r='+r;
+        s.src = 'https://apps.yug-avto.ru/api/v1/widgets/script'+'?token='+t+'&r='+r;
         document.body.append(s);
 
         // 3. Загрузка Talk-Me
