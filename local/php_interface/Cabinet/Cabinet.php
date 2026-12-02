@@ -285,7 +285,6 @@ class Cabinet
         require_once __DIR__ . '/../../../api/vendor/phpmailer/phpmailer/src/PHPMailer.php';
 
         $mail = new PHPMailer(true);
-        $mail->LE = "\r\n";
         $mail->Body = '';
 
         $name = !empty($POST['NAME']) ? \Bitrix\Main\Text\HtmlFilter::encode($POST['NAME']) : '';
