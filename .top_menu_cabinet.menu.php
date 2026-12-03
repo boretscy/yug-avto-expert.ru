@@ -16,7 +16,7 @@ $aMenuLinks = Array(
 	),
 	Array(
 		"Верификация", 
-		"/cabinet/documents/", 
+		"/cabinet/verify/", 
 		Array(), 
 		Array(), 
 		"" 

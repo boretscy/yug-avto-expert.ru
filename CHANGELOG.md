@@ -1,12 +1,24 @@
+## [2026-12-03]
+### Fixed
+- **Верхнее меню кабинета (`.top_menu_cabinet.menu.php`):** ссылка пункта «Верификация» исправлена с `/cabinet/documents/` на `/cabinet/verify/`.
+
 ## [2026-12-02]
 ### Changed
 - Переключение подключения виджетов v3 в  на Go API ().
 
 # Changelog - yug-avto-expert.ru (Эксперт)
 
+## [2026-12-03]
+### Fixed
+- **Верхнее меню кабинета (`.top_menu_cabinet.menu.php`):** ссылка пункта «Верификация» исправлена с `/cabinet/documents/` на `/cabinet/verify/`.
+
 ## [2026-12-02]
 ### Fixed
 - **Карточки последних выкупленных авто (`services/buyout/index.php`):** исправлен вывод характеристик `_general` (извлечение `$i['value']` для ассоциативных массивов вместо прямого вывода `Array`, защита `array_chunk()` проверкой типа для PHP 8.x).
+
+## [2026-12-03]
+### Fixed
+- **Верхнее меню кабинета (`.top_menu_cabinet.menu.php`):** ссылка пункта «Верификация» исправлена с `/cabinet/documents/` на `/cabinet/verify/`.
 
 ## [2026-12-02]
 ### Changed & Fixed
