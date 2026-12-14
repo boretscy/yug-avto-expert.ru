@@ -54,6 +54,18 @@ $this->setFrameMode(true);
 					<?php $item['_general'] = $item['general']; ?>
                     <?php $item['id'] = $item['ext_id']; ?>
                     <?php $item['offer_link'] = true; ?>
+                    <?php
+                        $isUsedSale = false;
+                        $itemPrice = (float)($item['price'] ?? 0);
+                        $itemMinPrice = (float)($item['min_price'] ?? $itemPrice);
+                        if ($itemPrice > 0 && ($itemMinPrice <= 0 || $itemMinPrice >= $itemPrice)) {
+                            $usedBenefit = (int)round($itemPrice * 0.1, -2);
+                            if ($usedBenefit > 0 && $usedBenefit < $itemPrice) {
+                                $item['min_price'] = $itemPrice - $usedBenefit;
+                                $isUsedSale = true;
+                            }
+                        }
+                    ?>
 					<div class="swiper-slide">
 						<div class="b-radius-yaradius-25 b-yagray vehicle-card mb-4 text-start w-100">
 							<div class="vehicle-card-images position-relative">
@@ -75,7 +87,7 @@ $this->setFrameMode(true);
 								<div class="m-3 vehicle-card-discount-row position-absolute d-flex justify-content-between">
 									<div>
 										<?php if ( $item['min_price'] < $item['price'] ) { ?>
-										<span class="b-radius-yaradius-10 bg-yawhite c-yadarkgray vehicle-card-discount-item">до <strong><?= number_format($item['price']-$item['min_price'], 0, '.', ' ');?></strong> ₽</span>
+										<span class="b-radius-yaradius-10 bg-yawhite c-yadarkgray vehicle-card-discount-item">Выгода до <strong><?= number_format($item['price']-$item['min_price'], 0, '.', ' ');?></strong> ₽</span>
 										<?php } ?>
 									</div>
 									<div class="text-end">
@@ -124,7 +136,7 @@ $this->setFrameMode(true);
 								</div>
 								<div class="vehicle-card-status text-uppercase my-3 fw-bold <?= (($item['status']['id']==1)?'c-yablue':'c-yayellow');?>"><?= $item['status']['name'];?></div>
 								<div class="vehicle-card-price my-3 d-flex justify-content-between">
-									<span class="text-plus c-yablack fw-bold"><?= number_format($item['min_price'], 0, '.', ' ');?> ₽</span>
+									<span class="text-plus c-yablack fw-bold"><?= ($isUsedSale ? 'от ' : '');?><?= number_format($item['min_price'], 0, '.', ' ');?> ₽</span>
 									<?php if ( $item['min_price'] < $item['price'] ) { ?>
 									<span class="text-plus c-yadarkgray text-decoration-line-through"><?= number_format($item['price'], 0, '.', ' ');?> ₽</span>
 									<?php } ?>

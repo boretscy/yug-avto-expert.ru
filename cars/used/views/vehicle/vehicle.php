@@ -98,14 +98,25 @@
             <div class="text-minus c-yadarkgray vehicle-discounts position-relative">
                 Максимальная сумма выгод - <?= number_format($data['price']-$data['min_price'], 0, '.', ' ');?> ₽  <img src="<?= $app->Conf()['baseUrl'];?>/assets/images/svg/question.svg" />
                 <div class="vehicle-discounts-disclamer bg-yawhite p-3 position-absolute">
+                    <?php if ( !empty($data['_used_sale']) && empty($data['discounts']) ) { ?>
+                    Данная выгода действительна в случае приобретения автомобиля клиентом при условии использования специальных программ автосалона, а именно:<br />
+                    <ul>
+                        <li>Трейд-ин</li>
+                        <li>Кредит (Оценивайте свои финансовые возможности и риски)</li>
+                    </ul>
+                    <?php } else { ?>
                     Данная выгода действительна в случае приобретения автомобиля клиентом при условии использования специальных программ Производителя и/или ДЦ, а именно:<br />
+                    <?php if ( !empty($data['discounts']) && is_array($data['discounts']) ) { ?>
                     <ul>
                         <?php foreach ( $data['discounts'] as $item ) { ?>
                         <li><?= $item['name'];?></li>
                         <?php } ?>
                     </ul>
+                    <?php } ?>
+                    <?php } ?>
                 </div>
             </div>
+            <?php if ( !empty($data['discounts']) && is_array($data['discounts']) ) { ?>
             <ul class="list-unstyled my-3">
                 <?php foreach ( $data['discounts'] as $item) { ?>
                 <li>
@@ -123,6 +134,7 @@
                 </li>
                 <?php } ?>
             </ul>
+            <?php } ?>
                 <?php /* if ( $data['additional_equipment_price'] ) { ?>
                 <div class="row py-1">
                     <div class="col-8">Доп. оборудование</div>
@@ -135,7 +147,7 @@
             </div>
             <div class="row py-1 mb-5">
                 <div class="col-8">Цена с учетом выгод</div>
-                <div class="col-4 text-end fw-bold" role="min-price"><?= number_format($data['min_price'], 0, '.', ' ');?> ₽</div>
+                <div class="col-4 text-end fw-bold" role="min-price"><?= (!empty($data['_used_sale']) ? 'от ' : '');?><?= number_format($data['min_price'], 0, '.', ' ');?> ₽</div>
             </div>
             <?php } ?>
             <a

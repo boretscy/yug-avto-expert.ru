@@ -1,3 +1,4 @@
+<?php $data = YAppShowroom::applyUsedSaleDiscount($data, true); ?>
 <div class="py-3 bg-yablue c-yawhite vehicle-title">
     <div class="container">
         <div class="row">
@@ -14,7 +15,7 @@
             </div>
             <div class="col-md-5 col-xl-2 text-md-end">
                 <div class="h3 <?= (($data['price']-$data['min_price']==0)?'vehicle-title-price':'');?>" role="min-price">
-                    <?= number_format($data['min_price'], 0, '.', ' ');?> ₽
+                    <?= (!empty($data['_used_sale']) ? 'от ' : '');?><?= number_format($data['min_price'], 0, '.', ' ');?> ₽
                 </div>
                 <?php if ( $data['price'] - $data['min_price'] > 0 ) { ?>
                 <div class="text-decoration-line-through">

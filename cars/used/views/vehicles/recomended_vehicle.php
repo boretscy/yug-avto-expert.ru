@@ -1,4 +1,5 @@
 <?php if ( $filter['city'] && !is_array($filter['city']) ) $city = $app->getCityAlias($filter['city']); 
+$item = YAppShowroom::applyUsedSaleDiscount($item, true);
 $carImgText = ($item['brand']['name'] ?? '') . ' ' . ($item['model']['name'] ?? '');
 ?>
 <div class="b-radius-yaradius-25 b-yagray vehicle-card mb-4">
@@ -26,7 +27,7 @@ $carImgText = ($item['brand']['name'] ?? '') . ' ' . ($item['model']['name'] ?? 
         <div class="m-3 vehicle-card-discount-row position-absolute d-flex justify-content-between">
             <div>
                 <?php if ( $item['min_price'] < $item['price'] ) { ?>
-                <span class="b-radius-yaradius-10 bg-yawhite c-yadarkgray vehicle-card-discount-item">до <strong><?= number_format($item['price']-$item['min_price'], 0, '.', ' ');?></strong> ₽</span>
+                <span class="b-radius-yaradius-10 bg-yawhite c-yadarkgray vehicle-card-discount-item">Выгода до <strong><?= number_format($item['price']-$item['min_price'], 0, '.', ' ');?></strong> ₽</span>
                 <?php } ?>
             </div>
             <div class="text-end">
@@ -84,7 +85,7 @@ $carImgText = ($item['brand']['name'] ?? '') . ' ' . ($item['model']['name'] ?? 
         </div>
         <div class="vehicle-card-status text-uppercase my-3 fw-bold <?= (($item['status']['id']==1)?'c-yablue':'c-yayellow');?>"><?= $item['status']['name'];?></div>
         <div class="vehicle-card-price my-3 d-flex justify-content-between">
-            <span class="text-plus c-yalightblack fw-bold"><?= number_format($item['min_price'], 0, '.', ' ');?> ₽</span>
+            <span class="text-plus c-yalightblack fw-bold"><?= (!empty($item['_used_sale']) ? 'от ' : '');?><?= number_format($item['min_price'], 0, '.', ' ');?> ₽</span>
             <?php if ( $item['min_price'] < $item['price'] ) { ?>
             <span class="text-plus c-yadarkgray text-decoration-line-through"><?= number_format($item['price'], 0, '.', ' ');?> ₽</span>
             <?php } ?>

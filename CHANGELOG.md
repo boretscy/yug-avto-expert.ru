@@ -1,3 +1,10 @@
+## [2026-12-14]
+### Changed
+- **Временная акция — выгода 10% на автомобили с пробегом (без модификации Go-слоя):**
+  - `cars/used/vendor/YApp.Showroom.class.php`: добавлен хелпер `YAppShowroom::applyUsedSaleDiscount()` с константой-рубильником `USED_SALE_DISCOUNT_PERCENT = 10` (округление выгоды до сотен).
+  - Карточки витрины, подборок, рекомендованных, избранного и сравнения (`cars/used/views/vehicles/*.php`, `local/templates/yugavto.expert.theme/include/item_vehicle.php`, `main.cars.compilations.new/template.php`): добавлен вывод бейджа `Выгода до X ₽`, зачёркнутой старой цены и новой цены с префиксом «от».
+  - Детальная страница авто (`cars/used/views/vehicle.php`, `cars/used/views/vehicle/vehicle.php`): синхронизирован вывод цены (`от X ₽` и зачёркнутой старой) и блока «Выгода на авто» с дисклеймером программ автосалона (Трейд-ин, Кредит).
+
 ## [2026-12-02]
 ### Changed
 - Переключение подключения виджетов v3 в  на Go API ().
