@@ -192,10 +192,34 @@
     top: 0;
     width: calc(100% - 32px);
     z-index: 10;
+    align-items: flex-start;
+    gap: 8px;
+}
+.vehicle-card-discount-row > .text-end {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 .vehicle-card-discount-item {
-    padding: 6px;
+    padding: 6px 8px;
     cursor: pointer !important;
+    display: inline-block;
+    line-height: 1.2;
+}
+a.vehicle-card-discount-item {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+a.vehicle-card-discount-item img {
+    width: 18px;
+    height: 18px;
+    display: block;
 }
 .vehicle-card-images-row {
     bottom: 0;
