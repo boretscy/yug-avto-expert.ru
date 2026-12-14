@@ -1,5 +1,35 @@
+## [2026-12-14]
+### Changed
+- **Временная акция — выгода 10% на автомобили с пробегом (без модификации Go-слоя):**
+  - `cars/used/vendor/YApp.Showroom.class.php`: добавлен хелпер `YAppShowroom::applyUsedSaleDiscount()` с константой-рубильником `USED_SALE_DISCOUNT_PERCENT = 10` (округление выгоды до сотен).
+  - Карточки витрины, подборок, рекомендованных, избранного и сравнения (`cars/used/views/vehicles/*.php`, `local/templates/yugavto.expert.theme/include/item_vehicle.php`, `main.cars.compilations.new/template.php`): добавлен вывод бейджа `Выгода до X ₽`, зачёркнутой старой цены и новой цены с префиксом «от».
+  - Детальная страница авто (`cars/used/views/vehicle.php`, `cars/used/views/vehicle/vehicle.php`): синхронизирован вывод цены (`от X ₽` и зачёркнутой старой) и блока «Выгода на авто» с дисклеймером программ автосалона (Трейд-ин, Кредит).
+
+## [2026-12-10]
+### Changed
+- **Детальная страница авто в кабинете (`v2/vehicle.php`, `.default/vehicle.php`):** документ `?doc=4` переименован из «Соглашение на использование ПЭП» в «Агентский договор».
+
+## [2026-12-09]
+### Added
+- **Соглашение ПЭП (`cabinet/pep/index.php`, `cabinet/registration/index.php`, `app.js`):** создана страница `/cabinet/pep/` с текстом Соглашения об использовании простой электронной подписи и динамической текущей датой в шапке; в форму регистрации добавлен обязательный чекбокс со ссылкой на `/cabinet/pep/` (`target="_blank"`); обработчик `role="enableSubmit"` в `app.js` доработан для проверки отметки всех чекбоксов и заполнения всех обязательных видимых полей.
+- **Форма входа в личный кабинет (`cabinet/login/index.php`):** добавлена кнопка переключения видимости пароля («Показать пароль» / «Скрыть пароль»).
+
+## [2026-12-04]
+### Changed
+- **Рефакторинг фронтенда Кабинета (`yugavto:cabinet`, шаблон `v2`):**
+  - Создан изолированный шаблон `local/components/yugavto/cabinet/templates/v2/` с переключением в `cabinet/index.php` (и Git-тегом `backup/cabinet-before-refactor` для мгновенного отката на `.default`).
+  - В `v2/style.css` и `v2/script.js` вынесены стили и JS-логика, устранено дублирование инициализации Swiper и конфликт глобальных `.swiper` классов, убраны инлайн `<script>` и `style="..."`.
+  - В `v2/cars.php` и `v2/vehicle_history.php` исправлен баг с двойным `uniqid()` для ID графика и реализована инициализация Chartist через `data-*` атрибуты.
+  - В `v2/result_modifier.php` подключён `vue.min.js`, а в `v2/verify.php` реализован реактивный Vue 3 виджет проверки статуса верификации через `CabinetAPI.call('checkVerificationStatus')`.
+
 ## [2026-12-03]
 ### Fixed
+- **Подтверждение переоценки (`class.php`):** исправлен вызов `VehicleService::postOfferDecision($userGuid, $vin, $docGuid, $accept)` (передача 4 скалярных аргументов вместо массива `$payload`).
+- **Модалки предложений по цене (`class.php`, `modals.php`, `vehicle_offers.php`):** исправлено зацикливание при запросе СМС-кода — статус шага `CABINET_OFFER_STATUS` передаётся в `modals.php`, а при `offer_code` открывается `cabinet-offer-confirm` вместо `cabinet-offer-0`.
+- **Таймаут генерации документов 1С (`OneCClient.php`):** увеличен таймаут `socketTimeout`/`streamTimeout` до 15 секунд для эндпоинта `GenerateADocument`.
+- **Генерация документов в кабинете (`OneCClient.php`, `VehicleService.php`, `class.php`):** добавлено сохранение текста ошибки 1С при HTTP 4xx (`getLastError()`) и маппинг в `prepareVehicleDocs()` («Отсутствует документ переоценка товаров, принятых на комиссию» для `doc=2` при `Не найден документ`, иначе «Не удалось сформировать документ в системе 1С.»).
+- **Генерация документов в кабинете (`class.php`):** в `prepareVehicleDocs()` исправлен вызов несуществующего метода `generateDocument()` на `getDocument()`.
+- **Список автомобилей в кабинете (`cars.php`):** исправлен вывод пробега (извлечение значения с `км` / `_general[7]` вместо `_general[1]`, где находится тип топлива) и добавлено разделение разрядов пробелом (`number_format`).
 - **Верхнее меню кабинета (`.top_menu_cabinet.menu.php`):** ссылка пункта «Верификация» исправлена с `/cabinet/documents/` на `/cabinet/verify/`.
 
 ## [2026-12-02]
@@ -8,16 +38,44 @@
 
 # Changelog - yug-avto-expert.ru (Эксперт)
 
+## [2026-12-04]
+### Changed
+- **Рефакторинг фронтенда Кабинета (`yugavto:cabinet`, шаблон `v2`):**
+  - Создан изолированный шаблон `local/components/yugavto/cabinet/templates/v2/` с переключением в `cabinet/index.php` (и Git-тегом `backup/cabinet-before-refactor` для мгновенного отката на `.default`).
+  - В `v2/style.css` и `v2/script.js` вынесены стили и JS-логика, устранено дублирование инициализации Swiper и конфликт глобальных `.swiper` классов, убраны инлайн `<script>` и `style="..."`.
+  - В `v2/cars.php` и `v2/vehicle_history.php` исправлен баг с двойным `uniqid()` для ID графика и реализована инициализация Chartist через `data-*` атрибуты.
+  - В `v2/result_modifier.php` подключён `vue.min.js`, а в `v2/verify.php` реализован реактивный Vue 3 виджет проверки статуса верификации через `CabinetAPI.call('checkVerificationStatus')`.
+
 ## [2026-12-03]
 ### Fixed
+- **Подтверждение переоценки (`class.php`):** исправлен вызов `VehicleService::postOfferDecision($userGuid, $vin, $docGuid, $accept)` (передача 4 скалярных аргументов вместо массива `$payload`).
+- **Модалки предложений по цене (`class.php`, `modals.php`, `vehicle_offers.php`):** исправлено зацикливание при запросе СМС-кода — статус шага `CABINET_OFFER_STATUS` передаётся в `modals.php`, а при `offer_code` открывается `cabinet-offer-confirm` вместо `cabinet-offer-0`.
+- **Таймаут генерации документов 1С (`OneCClient.php`):** увеличен таймаут `socketTimeout`/`streamTimeout` до 15 секунд для эндпоинта `GenerateADocument`.
+- **Генерация документов в кабинете (`OneCClient.php`, `VehicleService.php`, `class.php`):** добавлено сохранение текста ошибки 1С при HTTP 4xx (`getLastError()`) и маппинг в `prepareVehicleDocs()` («Отсутствует документ переоценка товаров, принятых на комиссию» для `doc=2` при `Не найден документ`, иначе «Не удалось сформировать документ в системе 1С.»).
+- **Генерация документов в кабинете (`class.php`):** в `prepareVehicleDocs()` исправлен вызов несуществующего метода `generateDocument()` на `getDocument()`.
+- **Список автомобилей в кабинете (`cars.php`):** исправлен вывод пробега (извлечение значения с `км` / `_general[7]` вместо `_general[1]`, где находится тип топлива) и добавлено разделение разрядов пробелом (`number_format`).
 - **Верхнее меню кабинета (`.top_menu_cabinet.menu.php`):** ссылка пункта «Верификация» исправлена с `/cabinet/documents/` на `/cabinet/verify/`.
 
 ## [2026-12-02]
 ### Fixed
 - **Карточки последних выкупленных авто (`services/buyout/index.php`):** исправлен вывод характеристик `_general` (извлечение `$i['value']` для ассоциативных массивов вместо прямого вывода `Array`, защита `array_chunk()` проверкой типа для PHP 8.x).
 
+## [2026-12-04]
+### Changed
+- **Рефакторинг фронтенда Кабинета (`yugavto:cabinet`, шаблон `v2`):**
+  - Создан изолированный шаблон `local/components/yugavto/cabinet/templates/v2/` с переключением в `cabinet/index.php` (и Git-тегом `backup/cabinet-before-refactor` для мгновенного отката на `.default`).
+  - В `v2/style.css` и `v2/script.js` вынесены стили и JS-логика, устранено дублирование инициализации Swiper и конфликт глобальных `.swiper` классов, убраны инлайн `<script>` и `style="..."`.
+  - В `v2/cars.php` и `v2/vehicle_history.php` исправлен баг с двойным `uniqid()` для ID графика и реализована инициализация Chartist через `data-*` атрибуты.
+  - В `v2/result_modifier.php` подключён `vue.min.js`, а в `v2/verify.php` реализован реактивный Vue 3 виджет проверки статуса верификации через `CabinetAPI.call('checkVerificationStatus')`.
+
 ## [2026-12-03]
 ### Fixed
+- **Подтверждение переоценки (`class.php`):** исправлен вызов `VehicleService::postOfferDecision($userGuid, $vin, $docGuid, $accept)` (передача 4 скалярных аргументов вместо массива `$payload`).
+- **Модалки предложений по цене (`class.php`, `modals.php`, `vehicle_offers.php`):** исправлено зацикливание при запросе СМС-кода — статус шага `CABINET_OFFER_STATUS` передаётся в `modals.php`, а при `offer_code` открывается `cabinet-offer-confirm` вместо `cabinet-offer-0`.
+- **Таймаут генерации документов 1С (`OneCClient.php`):** увеличен таймаут `socketTimeout`/`streamTimeout` до 15 секунд для эндпоинта `GenerateADocument`.
+- **Генерация документов в кабинете (`OneCClient.php`, `VehicleService.php`, `class.php`):** добавлено сохранение текста ошибки 1С при HTTP 4xx (`getLastError()`) и маппинг в `prepareVehicleDocs()` («Отсутствует документ переоценка товаров, принятых на комиссию» для `doc=2` при `Не найден документ`, иначе «Не удалось сформировать документ в системе 1С.»).
+- **Генерация документов в кабинете (`class.php`):** в `prepareVehicleDocs()` исправлен вызов несуществующего метода `generateDocument()` на `getDocument()`.
+- **Список автомобилей в кабинете (`cars.php`):** исправлен вывод пробега (извлечение значения с `км` / `_general[7]` вместо `_general[1]`, где находится тип топлива) и добавлено разделение разрядов пробелом (`number_format`).
 - **Верхнее меню кабинета (`.top_menu_cabinet.menu.php`):** ссылка пункта «Верификация» исправлена с `/cabinet/documents/` на `/cabinet/verify/`.
 
 ## [2026-12-02]

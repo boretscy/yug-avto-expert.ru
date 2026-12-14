@@ -1,4 +1,5 @@
 <?php if ( $filter['city'] && !is_array($filter['city']) ) $city = $app->getCityAlias($filter['city']); 
+$item = YAppShowroom::applyUsedSaleDiscount($item, true);
 $carImgText = ($item['brand']['name'] ?? '') . ' ' . ($item['model']['name'] ?? '');
 ?>
 <div class="b-radius-yaradius-25 b-yagray vehicle-card mb-4">
@@ -26,7 +27,7 @@ $carImgText = ($item['brand']['name'] ?? '') . ' ' . ($item['model']['name'] ?? 
         <div class="m-3 vehicle-card-discount-row position-absolute d-flex justify-content-between">
             <div>
                 <?php if ( $item['min_price'] < $item['price'] ) { ?>
-                <span class="b-radius-yaradius-10 bg-yawhite c-yadarkgray vehicle-card-discount-item">до <strong><?= number_format($item['price']-$item['min_price'], 0, '.', ' ');?></strong> ₽</span>
+                <span class="b-radius-yaradius-10 bg-yawhite c-yadarkgray vehicle-card-discount-item">Выгода до <strong><?= number_format($item['price']-$item['min_price'], 0, '.', ' ');?></strong> ₽</span>
                 <?php } ?>
             </div>
             <div class="text-end">
@@ -51,7 +52,7 @@ $carImgText = ($item['brand']['name'] ?? '') . ' ' . ($item['model']['name'] ?? 
             class="c-yalightblack c-h-yalightblack text-decoration-none h5 line-height-one d-block fw-bold vehicle-card-content-title"
             ><div class="h5 line-height-one d-block fw-bold"><?= $item['brand']['name'];?> <?= $item['model']['name'];?></div></a>
         <div class="vehicle-card-price mt-2 d-flex justify-content-between">
-            <span class="text-plus c-yalightblack fw-bold"><?= number_format($item['min_price'], 0, '.', ' ');?> ₽</span>
+            <span class="text-plus c-yalightblack fw-bold"><?= (!empty($item['_used_sale']) ? 'от ' : '');?><?= number_format($item['min_price'], 0, '.', ' ');?> ₽</span>
             <?php if ( $item['min_price'] < $item['price'] ) { ?>
             <span class="text-plus c-yadarkgray text-decoration-line-through"><?= number_format($item['price'], 0, '.', ' ');?> ₽</span>
             <?php } ?>

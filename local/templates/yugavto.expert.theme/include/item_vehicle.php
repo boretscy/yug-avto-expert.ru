@@ -7,6 +7,16 @@ $item['offer_link'] = $item['offer_link'] ?? true;
 $data['FAVORITES'] = $data['FAVORITES'] ?? ( json_decode($_COOKIE['CIS_FAVORITES'], true) ) ?: [];
 $data['COMPARE'] = $data['COMPARE'] ?? ( json_decode($_COOKIE['CIS_COMPARE'], true) ) ?: [];
 $carImgText = ($item['brand']['name'] ?? '') . ' ' . ($item['model']['name'] ?? '');
+$isUsedSale = false;
+$itemPrice = (float)($item['price'] ?? 0);
+$itemMinPrice = (float)($item['min_price'] ?? $itemPrice);
+if ($vehicleMode === 'used' && $itemPrice > 0 && ($itemMinPrice <= 0 || $itemMinPrice >= $itemPrice)) {
+	$usedBenefit = (int)round($itemPrice * 0.1, -2);
+	if ($usedBenefit > 0 && $usedBenefit < $itemPrice) {
+		$item['min_price'] = $itemPrice - $usedBenefit;
+		$isUsedSale = true;
+	}
+}
 ?>
 <div class="b-radius-yaradius-25 b-yagray vehicle-card mb-4 text-start w-100">
 	<div class="vehicle-card-images position-relative">
@@ -33,7 +43,7 @@ $carImgText = ($item['brand']['name'] ?? '') . ' ' . ($item['model']['name'] ?? 
 		<div class="m-3 vehicle-card-discount-row position-absolute d-flex justify-content-between">
 			<div>
 				<?php if ( $item['min_price'] < $item['price'] ) { ?>
-				<span class="b-radius-yaradius-10 bg-yawhite c-yadarkgray vehicle-card-discount-item">до <strong><?= number_format($item['price']-$item['min_price'], 0, '.', ' ');?></strong> ₽</span>
+				<span class="b-radius-yaradius-10 bg-yawhite c-yadarkgray vehicle-card-discount-item">Выгода до <strong><?= number_format($item['price']-$item['min_price'], 0, '.', ' ');?></strong> ₽</span>
 				<?php } ?>
 			</div>
 			<div class="text-end">
@@ -84,7 +94,7 @@ $carImgText = ($item['brand']['name'] ?? '') . ' ' . ($item['model']['name'] ?? 
 		</div>
 		<div class="vehicle-card-status text-uppercase my-3 c-yadarkgray text-minus-minus"><?= $item['status']['name'];?></div>
 		<div class="vehicle-card-price my-3 d-flex justify-content-between">
-			<span class="text-plus c-yablack fw-bold"><?= number_format($item['min_price'], 0, '.', ' ');?> ₽</span>
+			<span class="text-plus c-yablack fw-bold"><?= ($isUsedSale ? 'от ' : '');?><?= number_format($item['min_price'], 0, '.', ' ');?> ₽</span>
 			<?php if ( $item['min_price'] < $item['price'] ) { ?>
 			<span class="text-plus c-yadarkgray text-decoration-line-through"><?= number_format($item['price'], 0, '.', ' ');?> ₽</span>
 			<?php } ?>
