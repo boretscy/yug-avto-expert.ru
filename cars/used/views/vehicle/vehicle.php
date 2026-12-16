@@ -108,8 +108,13 @@
                     Данная выгода действительна в случае приобретения автомобиля клиентом при условии использования специальных программ Производителя и/или ДЦ, а именно:<br />
                     <?php if ( !empty($data['discounts']) && is_array($data['discounts']) ) { ?>
                     <ul>
-                        <?php foreach ( $data['discounts'] as $item ) { ?>
-                        <li><?= $item['name'];?></li>
+                        <?php foreach ( $data['discounts'] as $item ) {
+                            $discName = trim((string)($item['name'] ?? ''));
+                            if (mb_stripos($discName, 'кредит', 0, 'UTF-8') !== false && mb_stripos($discName, 'финансовые возможности', 0, 'UTF-8') === false) {
+                                $discName .= ' (Оценивайте свои финансовые возможности и риски)';
+                            }
+                        ?>
+                        <li><?= htmlspecialchars($discName);?></li>
                         <?php } ?>
                     </ul>
                     <?php } ?>
@@ -127,7 +132,13 @@
                                 <img src="<?= $app->Conf()['baseUrl'];?>/assets/images/svg/check.svg" />
                                 <?php } ?>
                             </span>
-                            <span><?= !empty($item['description']) ? $item['description'] : $item['name'];?></span>
+                            <?php
+                                $discLabel = !empty($item['description']) ? (string)$item['description'] : (string)($item['name'] ?? '');
+                                if (mb_stripos($discLabel, 'кредит', 0, 'UTF-8') !== false && mb_stripos($discLabel, 'финансовые возможности', 0, 'UTF-8') === false) {
+                                    $discLabel .= ' (Оценивайте свои финансовые возможности и риски)';
+                                }
+                            ?>
+                            <span><?= htmlspecialchars($discLabel);?></span>
                         </div>
                         <div class="col-4 fw-bold d-flex justify-content-end align-items-center"><?= number_format($item['sum'], 0, '.', ' ');?> ₽</div>
                     </div>
